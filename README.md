@@ -20,6 +20,37 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Environment Setup
+
+To enable email verification functionality, create a `.env.local` file in the root directory with the following variables:
+
+```env
+# Application Base URL (for production, use your actual domain)
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+
+# Resend API Key (get from https://resend.com)
+RESEND_API_KEY=your_resend_api_key_here
+
+# NextAuth Configuration
+NEXTAUTH_SECRET=your_nextauth_secret_here
+NEXTAUTH_URL=http://localhost:3000
+```
+
+### Email Verification Features
+
+The application now includes:
+- **Personalized emails** with the user's username
+- **Direct verification links** that include both username and email parameters
+- **Improved email design** with better styling and user experience
+- **Automatic URL generation** that works for both development and production
+
+The verification email will contain:
+- A personalized greeting with the username
+- The 6-digit verification code
+- A direct "Verify My Account" button
+- A fallback link that can be copied and pasted
+- Clear expiration information
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
